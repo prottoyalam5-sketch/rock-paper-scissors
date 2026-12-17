@@ -27,6 +27,19 @@ function playRound(humanChoice, computerChoice){
     console.log("You lose! " + computerChoice + " beats " + humanChoice);
   }
 }
+ for (let i = 0; i < 5; i++) {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+    playRound(humanSelection, computerSelection);
+  }
+
+  if (humanScore > computerScore) {
+    console.log("Game over! You win (" + humanScore + " to " + computerScore + ").");
+  } else if (computerScore > humanScore) {
+    console.log("Game over! Computer wins (" + computerScore + " to " + humanScore + ").");
+  } else {
+    console.log("Game over! It's a tie (" + humanScore + " to " + computerScore + ").");
+  }
 
 function getHumanChoice(){
        return prompt("Enter rock, paper, or scissors:" )
